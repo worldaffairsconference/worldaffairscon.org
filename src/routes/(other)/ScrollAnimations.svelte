@@ -149,7 +149,8 @@
 				],
 				[]
 			),
-			transparent: true
+			transparent: true,
+			opacity: 0.7
 		});
 
 		const cloudMesh = new Mesh(cloudGeometry, cloudMaterial);
@@ -201,7 +202,7 @@
 		for (let i = 0; i < TOTAL_STARS; i++) {
 			const x = randFloatSpread(500);
 			const y = randFloatSpread(500);
-			const z = randFloatSpread(600);
+			const z = randFloatSpread(200) + (randFloatSpread(1) < -0.1 ? -150 : 350);
 
 			starVertices.push(x, y, z);
 		}
@@ -210,7 +211,7 @@
 		for (let i = 0; i < extraBottomStars; i++) {
 			const x = randFloatSpread(500);
 			const y = -Math.random() * 250;
-			const z = randFloatSpread(600);
+			const z = randFloatSpread(200) + (randFloatSpread(1) < -0.1 ? -150 : 350);
 
 			starVertices.push(x, y, z);
 		}
@@ -228,7 +229,7 @@
 			renderer.render(scene, camera);
 			requestAnimationFrame(animate);
 			earthMesh.rotation.y += 0.0003;
-			cloudMesh.rotation.y += 0.0005;
+			cloudMesh.rotation.y += 0.0003;
 		};
 
 		const createScene = () => {
@@ -375,38 +376,6 @@
 			class="absolute w-full h-screen flex justify-center inset-0 -z-50"
 			id="container"
 		>
-			<div
-				class="absolute inset-0 w-full h-screen flex flex-col items-center justify-center px-6 md:px-12 text-center opacity-0 hidden transition-opacity"
-				id="wacStory"
-			>
-				<div class="story-wrapper">
-					<span class="ray ray-one" />
-					<span class="ray ray-two" />
-					<span class="ray ray-three" />
-					<div class="story-card text-slate-100 text-base md:text-lg leading-relaxed space-y-6 px-8 py-10 md:px-14 md:py-12 rounded-3xl border border-white/15 bg-zinc-900/80 shadow-[0_0_65px_rgba(129,140,248,0.45)]">
-						<p>
-							Since 1983, WAC has been a place for high school students to
-							listen, learn, and discuss a variety of topics ranging from STEM,
-							education, social justice, sustainability and diversity &
-							inclusion. Through keynote speakers, plenary panels, as well as
-							interactive sessions such as networking with the speakers
-							themselves, students have the opportunity to hear directly from
-							world renowned leaders as well as discuss ideas with their peers.
-						</p>
-						<p>
-							Led by a team of students from Upper Canada College and Branksome
-							Hall, through many months of hard work WAC each year brings
-							together an extraordinary roster of speakers to share their
-							perspective on current topics affecting our society.
-						</p>
-						<p>
-							In the end, WAC is more than just a conference; it's a space where
-							innovative thinkers get to come together and engage in discussions
-							with like minded individuals.
-						</p>
-					</div>
-				</div>
-			</div>
 
 			<div
 				class="absolute inset-0 w-full h-screen text-left py-12 opacity-0 hidden transition-opacity"
