@@ -74,13 +74,14 @@
 				class="h-9 sm:h-14"
 			/>
 		</a>
-		<a
+		<!-- <a
 			href="/donate"
 			class="inline-flex items-center rounded-full bg-gradient-to-r from-primary to-secondary px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-white font-medium hover:brightness-[1.08] transition-all"
 			on:click={closeNavBar}
 		>
 			Donate
 		</a>
+		-->
 	</div>
 
 	<nav class="flex items-center gap-4 lg:gap-10">
