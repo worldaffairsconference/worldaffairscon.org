@@ -1,105 +1,46 @@
 <script lang="ts">
 	import { lazyLoad } from "$lib/lazyLoad";
 
-	// Student portraits, grouped in the same department order as the roster below.
-	// Keep the WAC logo as the placeholder for students without a portrait.
+	// Team Members
 	import wacWSmall from "$lib/assets/images/team/wac_w_small.jpg";
-
-	//Chairs
-	import edmondShen from "$lib/assets/images/team/Edmond_Shen.jpg";
-	import anaLuisa from "$lib/assets/images/team/Ana_Luisa.jpg";
-	import aariKhasgiwale from "$lib/assets/images/team/Aari_Khasgiwale.jpg";
-	import joannaGao from "$lib/assets/images/team/Joanna_Gao.jpg";
-	//Prince
-	import princeZhang from "$lib/assets/images/team/Prince_Zhang.jpg";
-
-	// Tech Directors
-	import haoyueChu from "$lib/assets/images/team/Haoyue_Chu.jpg";
-	import estherTimsit from "$lib/assets/images/team/Esther_Timsit.jpg";
-
-	// Internal Affairs
-	import nikhilGupta from "$lib/assets/images/team/Nikhil_Gupta.jpg";
-	import miaBerco from "$lib/assets/images/team/Mia_Berco.jpg";
-
-	// Plenaries Directors
-	import titoluwaMaxwell from "$lib/assets/images/team/Titoluwa_Maxwell.jpg";
-
-	// Marketing Directors
-	import timothyGu from "$lib/assets/images/team/Timothy_Gu.jpg";
-	import jenelleZhang from "$lib/assets/images/team/Jenelle_Zhang.jpg";
-	import kimiZhao from "$lib/assets/images/team/Kimi_Zhao.jpg";
-
-	// Programs Directors
-	import haoyunZhao from "$lib/assets/images/team/Haoyun_Zhao.jpg";
-	import ariaMiletin from "$lib/assets/images/team/Aria_Miletin.jpg";
-
-	// Design Directors
-	import mathisLeveson from "$lib/assets/images/team/Mathis_Leveson.jpg";
-	import maddyAustin from "$lib/assets/images/team/Maddy_Austin.jpg";
-
-	// Innovation Directors
-	import rohanGupta from "$lib/assets/images/team/Rohan_Gupta.jpg";
-
-	// Technology Exec
-	import anthonyGong from "$lib/assets/images/team/Anthony_Gong.jpg";
-	import christanWong from "$lib/assets/images/team/Christan_Wong.jpg";
-	import williamShi from "$lib/assets/images/team/William_Shi.jpg";
-	import vivienneLi from "$lib/assets/images/team/Vivienne_Li.jpg";
-
-	// IA Exec
-	import chenLin from "$lib/assets/images/team/Chen_Lin.jpg";
-	import alexanderZhang from "$lib/assets/images/team/Alexander_Zhang.jpg";
-
-	// Plenaries Exec
-	import joshVandermeer from "$lib/assets/images/team/Josh_Vandermeer.jpg";
-	import charlesPatel from "$lib/assets/images/team/Charles_Patel.jpg";
-	import quinnLuong from "$lib/assets/images/team/Quinn_Luong.jpg";
-	import haimJoshi from "$lib/assets/images/team/Haim_Joshi.jpg";
-	import nilsLeipertz from "$lib/assets/images/team/Nils_Leipertz.jpg";
-	import naomiNoble from "$lib/assets/images/team/Naomi_Noble.jpg";
-	import graceNewton from "$lib/assets/images/team/Grace_Newton.jpg";
-	import miaXu from "$lib/assets/images/team/Mia_Xu.jpg";
-	import kayaPan from "$lib/assets/images/team/Kaya_Pan.jpg";
-
-	// Marketing Exec
-	import jamesKim from "$lib/assets/images/team/James_Kim.jpg";
-	import monifeOsibajo from "$lib/assets/images/team/Monife_Osibajo.jpg";
-	import jerryPang from "$lib/assets/images/team/Jerry_Pang.jpg";
-	import nikitaSane from "$lib/assets/images/team/Nikita_Sane.jpg";
-	import lucasChen from "$lib/assets/images/team/Lucas_Chen.jpg";
-	import evaZolfagari from "$lib/assets/images/team/Eva_Zolfagari.jpg";
-	import georgeLyu from "$lib/assets/images/team/George_Lyu.jpg";
-
-	// Programs Exec
-	import quinnBurrison from "$lib/assets/images/team/Quinn_Burrison.jpg";
-
-	// Production 
-	import ciciXu from "$lib/assets/images/team/Cici_Xu.jpg";
-	import leilaPopatia from "$lib/assets/images/team/Leila_Popatia.jpg";
-
-	// AV
-	import rogerZhu from "$lib/assets/images/team/Roger_Zhu.jpg";
-	import carlosWan from "$lib/assets/images/team/Carlos_Wan.jpg";
-
-	// Design Exec
-	import danielAlbornoz from "$lib/assets/images/team/Daniel_Albornoz.jpg";
-	import ciciZhang from "$lib/assets/images/team/Cici_Zhang.jpg";
-	import jolyneLi from "$lib/assets/images/team/Jolyne_Li.jpg";
-	import arjunBakshi from "$lib/assets/images/team/Arjun_Bakshi.jpg";
-	import emilyBuwalda from "$lib/assets/images/team/Emily_Buwalda.jpg";
-	import danielHan from "$lib/assets/images/team/Daniel_Han.jpg";
-
-	// Innovation Exec
-	import ferrariZhang from "$lib/assets/images/team/Ferrari_Zhang.jpg";
-	import danielZha from "$lib/assets/images/team/Daniel_Zha.jpg";
-	import christianKarstoff from "$lib/assets/images/team/Christian_Karstoff.jpg";
-	import spencerIvers from "$lib/assets/images/team/Spencer_Ivers.jpg";
-
-	// Faculty chairs
+	import liyangYin from "$lib/assets/images/team/liyang_yin.jpg";
+	import karanMaheshwari from "$lib/assets/images/team/karan_maheshwari.jpg";
+	import alyssaDhanji from "$lib/assets/images/team/alyssa_dhanji.jpg";
+	import ruhaniMainra from "$lib/assets/images/team/ruhani_mainra.jpg";
+	import zeenLiu from "$lib/assets/images/team/zeen_liu.jpg";
+	import jennyLiu from "$lib/assets/images/team/jenny_liu.jpg";
+	import christopherChung from "$lib/assets/images/team/christopher_chung.jpg";
+	import hazelTang from "$lib/assets/images/team/hazel_tang.jpg";
+	import anyaDua from "$lib/assets/images/team/anya_dua.jpg";
+	import lincolnDugasNishisato from "$lib/assets/images/team/lincoln_dugasnishisato.jpg";
+	import aariKhasgiwale from "$lib/assets/images/team/aari_khasgiwale.jpg";
+	import raykaFarahmand from "$lib/assets/images/team/rayka_farahmand.jpg";
+	import titoluwaMaxwell from "$lib/assets/images/team/titoluwa_maxwell.jpg";
+	import johnKarakoulas from "$lib/assets/images/team/john_karakoulas.jpg";
+	import serenaLiu from "$lib/assets/images/team/serena_liu.jpg";
+	import edmondShen from "$lib/assets/images/team/edmond_shen.jpg";
+	import peytonLee from "$lib/assets/images/team/peyton_lee.jpg";
+	import princeZhang from "$lib/assets/images/team/prince_zhang.jpg";
+	import johnathanLee from "$lib/assets/images/team/johnathan_lee.jpg";
+	import haoyueChu from "$lib/assets/images/team/haoyue_chu.jpg";
+	import alexNitsou from "$lib/assets/images/team/alex_nitsou.jpg";
+	import kimiZhao from "$lib/assets/images/team/kimi_zhao.jpg";
+	import mathisLeveson from "$lib/assets/images/team/mathis_leveson.jpg";
+	import ryanSun from "$lib/assets/images/team/ryan_sun.jpg";
+	import nikhilGupta from "$lib/assets/images/team/nikhil_gupta.jpg";
+	import rohanGupta from "$lib/assets/images/team/rohan_gupta.jpg";
+	import justinChan from "$lib/assets/images/team/justin_chan.jpg";
+	import jenelleZhang from "$lib/assets/images/team/jenelle_zhang.jpg";
+	import ariaMiletin from "$lib/assets/images/team/aria_miletin.jpg";
+	import miaBerco from "$lib/assets/images/team/mia_berco.jpg";
+	import anaLuisa from "$lib/assets/images/team/ana_luisa.jpg";
+	import joannaGao from "$lib/assets/images/team/joanna_gao.jpg";
+	import rogerZhu from "$lib/assets/images/team/roger_zhu.jpg";
 	import suzanneMonir from "$lib/assets/images/team/suzanne_monir.jpg";
 	import alvinJugoon from "$lib/assets/images/team/alvin_jugoon.jpg";
 	import tracyDalgdish from "$lib/assets/images/team/tracy_dalgdish.jpg";
 	import jarrodBaker from "$lib/assets/images/team/jarrod_baker.jpg";
+
 
 	interface TeamMember {
 		name: string;
@@ -108,338 +49,195 @@
 	}
 
 	const chairs: TeamMember[] = [
-		// Chairs
 		{
-			name: "Edmond Shen",
+			name: "Liyang Yin",
 			position: "Executive Chair",
-			image: edmondShen
-		},
-		{
-			name: "Aari Khasgiwale",
-			position: "Executive Chair",
-			image: aariKhasgiwale
+			image: liyangYin
 		},
 		{
-			name: "Joanna Gao",
+			name: "Karan Maheshwari",
 			position: "Executive Chair",
-			image: joannaGao
+			image: karanMaheshwari
 		},
-				{
-			name: "Ana Luisa Brito Pound",
+		{
+			name: "Alyssa Dhanji",
 			position: "Executive Chair",
-			image: anaLuisa
+			image: alyssaDhanji
 		},
+		{
+			name: "Ruhani Mainra",
+			position: "Executive Chair",
+			image: ruhaniMainra
+		}
 	];
 
 	const executives: TeamMember[] = [
-		// Technology
 		{
-			name: "Prince Zhang",
+			name: "Zeen Liu",
 			position: "Director of Technology",
-			image: princeZhang
+			image: zeenLiu
 		},
 		{
-			name: "Haoyue Chu",
+			name: "Jenny Liu",
 			position: "Director of Technology",
-			image: haoyueChu
+			image: jennyLiu
 		},
 		{
-			name: "Esther Timsit",
-			position: "Director of Technology",
-			image: estherTimsit
-		},
-
-		// Internal Affairs
-		{
-			name: "Nikhil Gupta",
+			name: "Christopher Chung",
 			position: "Director of Internal Affairs",
-			image: nikhilGupta
+			image: christopherChung
 		},
 		{
-			name: "Mia Berco",
+			name: "Hazel Tang",
 			position: "Director of Internal Affairs",
-			image: miaBerco
+			image: hazelTang
 		},
-
-		// Plenaries & Keynotes
 		{
-			name: "Justin Chan",
+			name: "Anya Dua",
 			position: "Director of Plenaries & Keynotes",
-			image: wacWSmall
+			image: anyaDua
+		},
+		{
+			name: "Lincoln Dugas-Nishisato",
+			position: "Director of Plenaries & Keynotes",
+			image: lincolnDugasNishisato
+
+		},
+		{
+			name: "Aari Khasgiwale",
+			position: "Director of Plenaries & Keynotes",
+			image: aariKhasgiwale
+		},
+		{
+			name: "Rayka Farahmand",
+			position: "Director of Marketing",
+			image: raykaFarahmand
 		},
 		{
 			name: "Titoluwa Maxwell",
-			position: "Director of Plenaries & Keynotes",
+			position: "Director of Marketing",
 			image: titoluwaMaxwell
 		},
-
-		// Marketing
 		{
-			name: "Timothy Gu",
-			position: "Director of Marketing",
-			image: timothyGu
-		},
-		{
-			name: "Jenelle Zhang",
-			position: "Director of Marketing",
-			image: jenelleZhang
-		},
-		{
-			name: "Kimi Zhao",
-			position: "Director of Marketing",
-			image: kimiZhao
-		},
-
-		// Programs & Events
-		{
-			name: "Haoyun Zhao",
+			name: "John Karakoulas",
 			position: "Director of Programs & Events",
-			image: haoyunZhao
+			image: johnKarakoulas
 		},
 		{
-			name: "Aria Miletin",
+			name: "Serena Liu",
 			position: "Director of Programs & Events",
-			image: ariaMiletin
+			image: serenaLiu
 		},
-
-		// Design & Production
 		{
-			name: "Mathis Leveson",
+			name: "Edmond Shen",
 			position: "Director of Design & Production",
-			image: mathisLeveson
+			image: edmondShen
 		},
 		{
-			name: "Maddy Austin",
+			name: "Peyton Lee",
 			position: "Director of Design & Production",
-			image: maddyAustin
-		},
-
-		// Innovation
-		{
-			name: "Rohan Gupta",
-			position: "Director of Innovation",
-			image: rohanGupta
+			image: peytonLee
 		}
 	];
 
 	const seniorTeam: TeamMember[] = [
-		// Technology
 		{
-			name: "Anthony Gong",
+			name: "Prince Zhang",
 			position: "Technology Executive",
-			image: anthonyGong
-		},		
-		{
-			name: "Christan Wong",
-			position: "Technology Executive",
-			image: christanWong
+			image: princeZhang
 		},
 		{
-			name: "William Shi",
+			name: "Johnathan Lee",
 			position: "Technology Executive",
-			image: williamShi
-		},		
+			image: johnathanLee
+		},
 		{
-			name: "Vivienne Li",
+			name: "Haoyue Chu",
 			position: "Technology Executive",
-			image: vivienneLi
+			image: haoyueChu
 		},
 
-		// Internal Affairs
-		{
-			name: "Chen Lin",
-			position: "Internal Affairs Executive",
-			image: chenLin
-		},
-		{
-			name: "Alexander Zhang",
-			position: "Internal Affairs Executive",
-			image: alexanderZhang
-		},
+		//////////////////////////
 
-		// Plenaries & Keynotes
 		{
-			name: "Josh Vandermeer",
+			name: "Alex Nitsou",
 			position: "Plenary Executive",
-			image: joshVandermeer
+			image: alexNitsou
 		},
 		{
-			name: "Kaya Pan",
+			name: "Bob Liu",
 			position: "Plenary Executive",
-			image: kayaPan
-		},
-		{
-			name: "Charles Patel",
-			position: "Plenary Executive",
-			image: charlesPatel
-		},
-		{
-			name: "Quinn Luong",
-			position: "Plenary Executive",
-			image: quinnLuong
-		},
-		{
-			name: "Haim Joshi",
-			position: "Plenary Executive",
-			image: haimJoshi
-		},
-		{
-			name: "Mia Xu",
-			position: "Plenary Executive",
-			image: miaXu
-		},
-		{
-			name: "Nils Leipertz",
-			position: "Plenary Executive",
-			image: nilsLeipertz
-		},
-		{
-			name: "Naomi Noble",
-			position: "Plenary Executive",
-			image: naomiNoble
-		},
-		{
-			name: "Grace Newton",
-			position: "Plenary Executive",
-			image: graceNewton
-		},
-
-		// Marketing
-		{
-			name: "James Kim",
-			position: "Marketing Executive",
-			image: jamesKim
-		},
-		{
-			name: "Monife Osibajo",
-			position: "Marketing Executive",
-			image: monifeOsibajo
-		},
-		{
-			name: "Jerry Pang",
-			position: "Marketing Executive",
-			image: jerryPang
-		},
-		{
-			name: "Andrew Adair",
-			position: "Marketing Executive",
 			image: wacWSmall
 		},
 		{
-			name: "Nikita Sane",
-			position: "Marketing Executive",
-			image: nikitaSane
+			name: "Kimi Zhao",
+			position: "Plenary Executive",
+			image: kimiZhao
 		},
 		{
-			name: "Lucas Chen",
-			position: "Marketing Executive",
-			image: lucasChen
+			name: "Ana Luisa Brito Pound",
+			position: "Plenary Executive",
+			image: anaLuisa
 		},
 		{
-			name: "Eva Zolfagari",
+			name: "Jenelle Zhang",
+			position: "Plenary Executive",
+			image: jenelleZhang
+		},
+		
+		//////////////////////////////
+
+		{
+			name: "Justin Chan",
 			position: "Marketing Executive",
-			image: evaZolfagari
+			image: justinChan
 		},
 		{
-			name: "George Lyu",
+			name: "Aria Miletin",
 			position: "Marketing Executive",
-			image: georgeLyu
+			image: ariaMiletin
+		},
+		
+		/////////////////////////////////
+
+		{
+			name: "Nikhil Gupta",
+			position: "Production Executive",
+			image: nikhilGupta
+		},
+		{
+			name: "Rohan Gupta",
+			position: "Production Executive",
+			image: rohanGupta
 		},
 
-		// Programs & Events
-		{
-			name: "Quinn Burrison",
-			position: "Programs Executive",
-			image: quinnBurrison
-		},
+		/////////////////////////////////
 
-		// Production
 		{
-			name: "Daniel Han",
-			position: "Production Executive",
-			image: danielHan
+			name: "Ryan Sun",
+			position: "Design Executive",
+			image: ryanSun
 		},
 		{
-			name: "Cici Xu",
-			position: "Production Executive",
-			image: ciciXu
+			name: "Mathis Leveson",
+			position: "Design Executive",
+			image: mathisLeveson
 		},
-		{
-			name: "Leila Popatia",
-			position: "Production Executive",
-			image: leilaPopatia
-		},
-
-		// Audio-Visual
 		{
 			name: "Roger Zhu",
-			position: "Audio-Visual Executive",
+			position: "Design Executive",
 			image: rogerZhu
 		},
 		{
-			name: "Timmy Zhang",
-			position: "Audio-Visual Executive",
-			image: wacWSmall
-		},
-		{
-			name: "Carlos Wan",
-			position: "Audio-Visual Executive",
-			image: carlosWan
-		},
-
-		// Design
-		{
-			name: "Daniel Albornoz",
+			name: "Joanna Gao",
 			position: "Design Executive",
-			image: danielAlbornoz
+			image: joannaGao
 		},
 		{
-			name: "Cici Zhang",
+			name: "Mia Berco",
 			position: "Design Executive",
-			image: ciciZhang
+			image: miaBerco
 		},
-		{
-			name: "Jolyne Li",
-			position: "Design Executive",
-			image: jolyneLi
-		},
-		{
-			name: "Arjun Bakshi",
-			position: "Design Executive",
-			image: arjunBakshi
-		},
-		{
-			name: "Emily Buwalda",
-			position: "Design Executive",
-			image: emilyBuwalda
-		},
-		{
-			name: "Nika Dumic",
-			position: "Design Executive",
-			image: wacWSmall
-		},
-
-		// Innovation
-		{
-			name: "Ferrari Zhang",
-			position: "Innovation Executive",
-			image: ferrariZhang
-		},
-		{
-			name: "Daniel Zha",
-			position: "Innovation Executive",
-			image: danielZha
-		},
-		{
-			name: "Christian Karstoff",
-			position: "Innovation Executive",
-			image: christianKarstoff
-		},
-		{
-			name: "Spencer Ivers",
-			position: "Innovation Executive",
-			image: spencerIvers
-		}
 	];
 
 	const facultyChairs: TeamMember[] = [
@@ -541,9 +339,6 @@
 								{member.name}
 							</p>
 							<p class="mb-5 text-sm text-zinc-400">
-								{#if member.name === "Prince Zhang"}
-        							Assistant Chair<br />
-    							{/if}
 								{member.position}
 							</p>
 						</div>

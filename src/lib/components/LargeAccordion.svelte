@@ -3,7 +3,6 @@
 
 	export let header: string;
 	export let open = false;
-	export let accent = false;
 </script>
 
 <BaseAccordion
@@ -15,11 +14,10 @@
 			class="flex items-center grow text-base sm:text-lg font-semibold text-white"
 		>
 			<div
-				class="mr-5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary bg-opacity-5 text-secondary"
+				class="mr-5 flex h-10 w-full max-w-[40px] items-center justify-center rounded-lg bg-secondary bg-opacity-5 text-secondary"
 			>
 				<svg
-					class="duration-300 motion-reduce:duration-0 ease-in-out fill-secondary stroke-secondary"
-					aria-hidden="true"
+					class="duration-300 ease-in-out fill-secondary stroke-secondary"
 					class:-rotate-90={!open}
 					width="17"
 					height="10"
@@ -33,11 +31,7 @@
 					/>
 				</svg>
 			</div>
-			<span
-				class="text-left {accent
-					? 'bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent'
-					: ''}"
-			>
+			<span class="text-left">
 				{header}
 			</span>
 		</div>
