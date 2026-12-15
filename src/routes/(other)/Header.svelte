@@ -51,7 +51,7 @@
 		{ name: "FAQ", path: "/faq" },
 		{ name: "Past Years", path: "/past-years" },
 		{ name: "Team", path: "/team" },
-		{ name: "News", path: "/news" },
+		// { name: "News", path: "/news" },
 		{ name: "Contact Us", path: "/contact-us" }
 	] satisfies Route[];
 </script>
