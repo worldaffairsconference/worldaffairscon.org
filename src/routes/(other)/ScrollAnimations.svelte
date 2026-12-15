@@ -153,6 +153,243 @@
 		rail.addEventListener("scroll", onRailScroll, { passive: true });
 		motion.addEventListener("change", updateMotion);
 
+			gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+			gradient.addColorStop(0.4, "rgba(255, 255, 255, 0.8)");
+			gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+			context.fillStyle = gradient;
+			context.beginPath();
+			context.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+			context.fill();
+
+			const texture = new Texture(circleCanvas);
+			texture.colorSpace = SRGBColorSpace;
+			texture.needsUpdate = true;
+
+			return texture;
+		};
+        // Setup scene
+        const scene = new Scene();
+
+		// Setup camera
+		camera = new PerspectiveCamera();
+		camera.aspect = window.innerWidth / window.innerHeight;
+		camera.updateProjectionMatrix();
+
+		camera.position.x = 0;
+		camera.position.y = 123;
+		camera.position.z = 125;
+
+		scene.add(camera);
+
+		// Lighting
+		const ambientLight = new AmbientLight(0xcccccc, 0.01);
+		scene.add(ambientLight);
+
+		const pointLight = new PointLight(0xffffff, 1);
+		pointLight.position.set(700, 270, 500);
+		scene.add(pointLight);
+
+		// Clouds
+		const cloudGeometry = new SphereGeometry(100.6, 32, 32);
+		const cloudMaterial = new MeshPhongMaterial({
+			map: load(
+				[
+					"./textures/clouds-desktop-low.webp",
+					"./textures/clouds-desktop-high.webp"
+				],
+				[]
+			),
+			transparent: true,
+			opacity: 0.7
+		});
+
+		const cloudMesh = new Mesh(cloudGeometry, cloudMaterial);
+		scene.add(cloudMesh);
+
+		// Earth
+		const earthGeometry = new SphereGeometry(100, 128, 128);
+
+		// const earthTexture = new THREE.TextureLoader().load(
+		// 	"./textures/map.webp"
+		// );
+		// earthTexture.colorSpace = THREE.SRGBColorSpace;
+
+		const earthMaterial = new MeshPhongMaterial({
+			map: load(
+				[
+					"./textures/map-desktop-low.webp",
+					"./textures/map-desktop-high.webp"
+				],
+				["./textures/map-mobile-high.webp"]
+			),
+			bumpMap: new TextureLoader().load("./textures/earth-topology.webp"),
+			bumpScale: 0.5
+		});
+
+		earthMaterial.specular = new Color("#021563");
+		earthMaterial.shininess = 0;
+
+		const earthMesh = new Mesh(earthGeometry, earthMaterial);
+		scene.add(earthMesh);
+
+		// earthMesh.rotateX(degToRad(90));
+		// cloudMesh.rotateX(degToRad(90));
+
+		// Stars
+		const starsGeometry = new BufferGeometry();
+		const starTexture = createCircleTexture();
+		const starMaterial = new PointsMaterial({
+			color: 0xffffff,
+			size: 4,
+			map: starTexture,
+			transparent: true,
+			alphaTest: 0.2,
+			depthWrite: false
+		});
+
+		const starVertices: number[] = [];
+
+		for (let i = 0; i < TOTAL_STARS; i++) {
+			const x = randFloatSpread(500);
+			const y = randFloatSpread(500);
+			const z = randFloatSpread(200) + (randFloatSpread(1) < -0.1 ? -150 : 350);
+
+			starVertices.push(x, y, z);
+		}
+
+		const extraBottomStars = Math.floor(TOTAL_STARS * 0.35);
+		for (let i = 0; i < extraBottomStars; i++) {
+			const x = randFloatSpread(500);
+			const y = -Math.random() * 250;
+			const z = randFloatSpread(200) + (randFloatSpread(1) < -0.1 ? -150 : 350);
+
+			starVertices.push(x, y, z);
+		}
+
+		starsGeometry.setAttribute(
+			"position",
+			new Float32BufferAttribute(starVertices, 3)
+		);
+
+		const stars = new Points(starsGeometry, starMaterial);
+		scene.add(stars);
+
+		// Render loop
+		const animate = () => {
+			renderer.render(scene, camera);
+			requestAnimationFrame(animate);
+			earthMesh.rotation.y += 0.0003;
+			cloudMesh.rotation.y += 0.0003;
+		};
+
+		const createScene = () => {
+			renderer = new WebGLRenderer({
+				antialias: true,
+				canvas: canvasElement,
+				alpha: true
+			});
+
+			renderer.setClearColor(0x000000, 0);
+			renderer.setPixelRatio(
+				window.devicePixelRatio ? window.devicePixelRatio : 1
+			);
+			renderer.setSize(window.innerWidth, window.innerHeight);
+
+			animate();
+		};
+
+		createScene();
+
+		const ctx = gsap.context(() => {
+			// Timeline for camera movement
+			gsap.timeline({
+				scrollTrigger: {
+					trigger: "#home",
+					start: "top top",
+					end: "bottom+=1400 center",
+					pin: "#home",
+					scrub: true
+				}
+			})
+				.to(
+					camera.position,
+					{
+						duration: 1,
+						y: 109.5,
+						z: 60,
+						ease: "power2.out"
+					},
+					0
+				)
+				.to(camera.position, {
+					delay: 0.5,
+					duration: 2.5,
+					x: 0,
+					y: -65,
+					z: 240,
+					ease: "sine.out"
+				});
+
+			const textTimeline = gsap.timeline({
+				scrollTrigger: {
+					trigger: "#container",
+					start: "top+=320 center",
+					end: "top+=2600 center",
+					scrub: true
+				}
+			});
+
+			textTimeline
+				.set("#aboutWac", { display: "flex", opacity: 1, y: 0 })
+				.to("#aboutWac", { opacity: 1, duration: 0.9 })
+				.to("#aboutWac", { opacity: 0, y: -12, duration: 0.45 })
+				.set("#aboutWac", { display: "none" })
+				.fromTo(
+					"#wacStory",
+					{ display: "flex", opacity: 0, y: 12 },
+					{ opacity: 1, y: 0, duration: 0.35 }
+				)
+				.to("#wacStory", { opacity: 1, duration: 1.6 })
+				.to(
+					"#wacStory",
+					{ opacity: 0, y: -14, duration: 0.3 },
+					">+=0.5"
+				)
+				.set("#wacStory", { display: "none" })
+				.fromTo(
+					"#stats",
+					{ display: "flex", opacity: 0, y: 10 },
+					{ opacity: 1, y: 0, duration: 1.8, delay: 0.2 }
+				)
+				.to("#stats", { opacity: 1, duration: 1.2 });
+
+			gsap.to(starVertices, {
+				scrollTrigger: {
+					trigger: "#videoSection",
+					start: "top bottom",
+					end: "top top",
+					scrub: true,
+					onUpdate: (self) => {
+						// Removing last 10 items from starVertices array on ScrollTrigger on each update
+						const starsRendered =
+							starVertices.length -
+							Math.floor(starVertices.length * self.progress);
+
+						starsGeometry.setAttribute(
+							"position",
+							new Float32BufferAttribute(
+								starVertices.slice(0, starsRendered),
+								3
+							)
+						);
+					}
+				}
+			});
+		}, gsapScope);
+
+		loadVideoSection();
+
 		return () => {
 			cancelAnimationFrame(frame);
 			observer.disconnect();
@@ -168,6 +405,27 @@
 	<Globe {approach} {progress} />
 	<div class="relative col-start-1 row-start-1 min-w-0">
 		<slot />
+<svelte:window on:resize={handleWindowResize} />
+<div bind:this={gsapScope} class="bg-zinc-900">
+	<section
+		class="pt-[10rem] md:pt-44 lg:pt-[13.5rem] text-center relative h-screen"
+		id="home"
+	>
+		<div
+			class="absolute w-full h-screen flex justify-center inset-0 -z-50"
+			id="container"
+		>
+
+			<div
+				class="absolute inset-0 w-full h-screen text-left py-12 opacity-0 hidden transition-opacity"
+				id="stats"
+			>
+				<div class="flex flex-col h-full w-full">
+					<h2
+						class="text-center text-[2.75rem] sm:text-[4.3rem] font-bold text-white tracking-tight mb-8"
+					>
+						WAC 2026 Speakers
+					</h2>
 
 		<section
 			id="speakers"
