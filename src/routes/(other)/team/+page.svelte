@@ -1,44 +1,43 @@
 <script lang="ts">
-	import { lazyLoad } from "$lib/lazyLoad";
-
 	// Student portraits, grouped in the same department order as the roster below.
 	// Keep the WAC logo as the placeholder for students without a portrait.
 	import wacWSmall from "$lib/assets/images/team/wac_w_small.jpg";
+	import wacWLarge from "$lib/assets/images/team/wac_w_large.jpg";
 
 	//Chairs
-	import edmondShen from "$lib/assets/images/team/Edmond_Shen.jpg";
-	import anaLuisa from "$lib/assets/images/team/Ana_Luisa.jpg";
-	import aariKhasgiwale from "$lib/assets/images/team/Aari_Khasgiwale.jpg";
-	import joannaGao from "$lib/assets/images/team/Joanna_Gao.jpg";
+	import edmondShen from "$lib/assets/images/team/edmond_shen.jpg";
+	import anaLuisa from "$lib/assets/images/team/ana_luisa.jpg";
+	import aariKhasgiwale from "$lib/assets/images/team/aari_khasgiwale.jpg";
+	import joannaGao from "$lib/assets/images/team/joanna_gao.jpg";
 	//Prince
-	import princeZhang from "$lib/assets/images/team/Prince_Zhang.jpg";
+	import princeZhang from "$lib/assets/images/team/prince_zhang.jpg";
 
 	// Tech Directors
-	import haoyueChu from "$lib/assets/images/team/Haoyue_Chu.jpg";
+	import haoyueChu from "$lib/assets/images/team/haoyue_chu.jpg";
 	import estherTimsit from "$lib/assets/images/team/Esther_Timsit.jpg";
 
 	// Internal Affairs
-	import nikhilGupta from "$lib/assets/images/team/Nikhil_Gupta.jpg";
-	import miaBerco from "$lib/assets/images/team/Mia_Berco.jpg";
+	import nikhilGupta from "$lib/assets/images/team/nikhil_gupta.jpg";
+	import miaBerco from "$lib/assets/images/team/mia_berco.jpg";
 
 	// Plenaries Directors
-	import titoluwaMaxwell from "$lib/assets/images/team/Titoluwa_Maxwell.jpg";
+	import titoluwaMaxwell from "$lib/assets/images/team/titoluwa_maxwell.jpg";
 
 	// Marketing Directors
 	import timothyGu from "$lib/assets/images/team/Timothy_Gu.jpg";
-	import jenelleZhang from "$lib/assets/images/team/Jenelle_Zhang.jpg";
-	import kimiZhao from "$lib/assets/images/team/Kimi_Zhao.jpg";
+	import jenelleZhang from "$lib/assets/images/team/jenelle_zhang.jpg";
+	import kimiZhao from "$lib/assets/images/team/kimi_zhao.jpg";
 
 	// Programs Directors
 	import haoyunZhao from "$lib/assets/images/team/Haoyun_Zhao.jpg";
-	import ariaMiletin from "$lib/assets/images/team/Aria_Miletin.jpg";
+	import ariaMiletin from "$lib/assets/images/team/aria_miletin.jpg";
 
 	// Design Directors
-	import mathisLeveson from "$lib/assets/images/team/Mathis_Leveson.jpg";
+	import mathisLeveson from "$lib/assets/images/team/mathis_leveson.jpg";
 	import maddyAustin from "$lib/assets/images/team/Maddy_Austin.jpg";
 
 	// Innovation Directors
-	import rohanGupta from "$lib/assets/images/team/Rohan_Gupta.jpg";
+	import rohanGupta from "$lib/assets/images/team/rohan_gupta.jpg";
 
 	// Technology Exec
 	import anthonyGong from "$lib/assets/images/team/Anthony_Gong.jpg";
@@ -78,7 +77,7 @@
 	import leilaPopatia from "$lib/assets/images/team/Leila_Popatia.jpg";
 
 	// AV
-	import rogerZhu from "$lib/assets/images/team/Roger_Zhu.jpg";
+	import rogerZhu from "$lib/assets/images/team/roger_zhu.jpg";
 	import carlosWan from "$lib/assets/images/team/Carlos_Wan.jpg";
 
 	// Design Exec
@@ -165,7 +164,7 @@
 		{
 			name: "Justin Chan",
 			position: "Director of Plenaries & Keynotes",
-			image: wacWSmall
+			image: wacWLarge
 		},
 		{
 			name: "Titoluwa Maxwell",
@@ -498,7 +497,7 @@
 						>
 							<img
 								class="absolute object-cover w-full h-full"
-								use:lazyLoad={member.image}
+								src={member.image} decoding="async"
 								alt="{member.name} Headshot"
 							/>
 						</div>
@@ -532,7 +531,7 @@
 						>
 							<img
 								class="absolute object-cover w-full h-full"
-								use:lazyLoad={member.image}
+								src={member.image} decoding="async"
 								alt="{member.name} Headshot"
 							/>
 						</div>
@@ -567,7 +566,7 @@
 					<div class="flex">
 						<img
 							class="object-cover w-20 h-20 mr-4 rounded-full shadow"
-							use:lazyLoad={member.image}
+							src={member.image} decoding="async"
 							alt="Person"
 						/>
 						<div class="flex flex-col justify-center">
@@ -597,7 +596,7 @@
 					<div class="flex">
 						<img
 							class="object-cover w-20 h-20 mr-4 rounded-full shadow"
-							use:lazyLoad={member.image}
+							src={member.image} decoding="async"
 							alt="Person"
 						/>
 						<div class="flex flex-col justify-center">
