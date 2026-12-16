@@ -25,7 +25,7 @@
 				leaders. We are deeply grateful for your support.
 			</p>
 		</div>
-
+		<!--
 		<div class="mt-10 flex justify-center">
 			<a
 				href="https://secure.e-registernow.com/cgi-bin/mkpayment.cgi?MID=3999&state=step2direct&event=500000760346697"
@@ -36,5 +36,6 @@
 				Donate Now
 			</a>
 		</div>
+	-->
 	</div>
 </section>

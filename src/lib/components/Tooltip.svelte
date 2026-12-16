@@ -8,12 +8,16 @@
 
 	let target: HTMLSpanElement;
 	let tooltip: HTMLDivElement;
+	let positioned = false;
 
 	const id = uuid();
 
 	onMount(() => {
-		createPopper(target, tooltip, {
+		const popper = createPopper(target, tooltip, {
 			placement,
+			onFirstUpdate: () => {
+				positioned = true;
+			},
 			modifiers: [
 				{
 					name: "offset",
@@ -23,6 +27,8 @@
 				}
 			]
 		});
+
+		return () => popper.destroy();
 	});
 </script>
 
@@ -31,6 +37,7 @@
 	role="tooltip"
 	{id}
 	class="tooltip"
+	style:visibility={positioned ? null : "hidden"}
 	data-popper-placement={placement}
 	bind:this={tooltip}
 >
@@ -44,6 +51,7 @@
 	}
 
 	.tooltip {
+		position: absolute;
 		opacity: 0%;
 		background-color: #333;
 		color: white;
